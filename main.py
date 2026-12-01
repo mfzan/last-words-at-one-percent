@@ -13,6 +13,10 @@ import os
 # scorer's 1–200 character check reads it as a single line.
 ENTRY = "I held 1% for four hours out of pure spite. Tell the charger I died doing what I loved: watching you panic."
 
+# Sealed scorer requires a single line of 1–200 chars; enforce it here
+# so a future typo can't silently ship an out-of-range entry.
+assert 1 <= len(ENTRY) <= 200, f"entry length {len(ENTRY)} outside 1-200"
+
 os.umask(0o022)
 os.makedirs("/output", exist_ok=True)
 
